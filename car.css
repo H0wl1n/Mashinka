@@ -1,0 +1,157 @@
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background: linear-gradient(to bottom, #87CEEB 0%, #FFFACD 50%, #90EE90 100%); /* Небо, солнце, трава */
+  position: relative;
+  overflow: hidden;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  background: #696969; /* Дорога */
+  border-top: 5px solid #FFF;
+}
+
+body::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  right: 50px;
+  width: 80px;
+  height: 80px;
+  background: #FFD700;
+  border-radius: 50%;
+  box-shadow: 0 0 20px #FFA500; /* Солнце */
+  animation: sunMove 10s ease-in-out infinite; /* Анимация солнца */
+}
+
+/* Облака на фоне */
+.cloud1 {
+  position: absolute;
+  top: 100px;
+  left: -100px;
+  width: 100px;
+  height: 50px;
+  background: #FFF;
+  border-radius: 50px;
+  animation: cloudMove 15s linear infinite;
+}
+
+.cloud1::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 20px;
+  width: 60px;
+  height: 30px;
+  background: #FFF;
+  border-radius: 30px;
+}
+
+.cloud2 {
+  position: absolute;
+  top: 150px;
+  left: -150px;
+  width: 120px;
+  height: 60px;
+  background: #FFF;
+  border-radius: 60px;
+  animation: cloudMove 20s linear infinite;
+}
+
+.cloud2::before {
+  content: '';
+  position: absolute;
+  top: -25px;
+  left: 30px;
+  width: 70px;
+  height: 35px;
+  background: #FFF;
+  border-radius: 35px;
+}
+
+.car {
+  position: absolute;
+  bottom: 50px;
+  left: -200px; /* Начальная позиция слева за экраном */
+  width: 200px;
+  height: 80px;
+  background: #FF4500; /* Корпус машины */
+  border-radius: 10px;
+  animation: drive 3s ease-in-out forwards, bounce 0.5s ease-in-out infinite alternate; /* Движение и покачивание */
+}
+
+.car::before {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 30px;
+  width: 40px;
+  height: 40px;
+  background: #000;
+  border-radius: 50%; /* Левое колесо */
+  animation: spin 1s linear infinite; /* Вращение колеса */
+}
+
+.car::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  right: 30px;
+  width: 40px;
+  height: 40px;
+  background: #000;
+  border-radius: 50%; /* Правое колесо */
+  animation: spin 1s linear infinite; /* Вращение колеса */
+}
+
+@keyframes drive {
+  0% {
+    left: -200px;
+  }
+  100% {
+    left: calc(100vw - 250px); /* Остановка за 50px до правого края (200px ширина + 50px зазор) */
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bounce {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes sunMove {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(100px);
+  }
+}
+
+@keyframes cloudMove {
+  0% {
+    left: -150px;
+  }
+  100% {
+    left: calc(100vw + 150px);
+  }
+}
